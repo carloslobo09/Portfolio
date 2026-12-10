@@ -6,13 +6,13 @@ import { TechList } from "./TechList";
 
 export function AdaCase() {
   return (
-    <section id="ada" aria-labelledby="ada-titulo" className="bg-navy-950">
+    <section id="ada" aria-labelledby="ada-titulo">
       <div className="wrap py-20 lg:py-28">
         <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-12">
           <div className="lg:sticky lg:top-8 lg:col-span-5 lg:self-start">
             <h2
               id="ada-titulo"
-              className="text-[clamp(4.5rem,10vw,6rem)] leading-[0.8] font-black tracking-tight text-signal-500 font-stretch-expanded"
+              className="font-dot text-[clamp(5.5rem,13vw,10rem)] leading-[0.74] font-black tracking-[-0.03em] text-signal-400"
             >
               ADA
             </h2>

@@ -1,19 +1,32 @@
+// En celular solo entran tres: las marcadas con wide aparecen desde sm.
 const sections = [
   { href: "#ada", label: "Proyectos" },
-  { href: "#trayectoria", label: "Trayectoria" },
-  { href: "#stack", label: "Stack" },
+  { href: "#acerca", label: "Acerca de" },
+  { href: "#experiencia", label: "Experiencia", wide: true },
+  { href: "#educacion", label: "Educación", wide: true },
+  { href: "#stack", label: "Stack", wide: true },
   { href: "#contacto", label: "Contacto" },
 ];
+
+// Tres filas de puntos, una por palabra del nombre, con la inicial en azul.
+const rows = [4, 4, 3];
 
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" aria-hidden className={className}>
-      <rect x="0" y="1" width="7" height="7" className="fill-signal-500" />
-      <rect x="9" y="1" width="19" height="7" fill="currentColor" />
-      <rect x="0" y="10.5" width="4" height="7" className="fill-signal-500" />
-      <rect x="6" y="10.5" width="22" height="7" fill="currentColor" />
-      <rect x="0" y="20" width="7" height="7" className="fill-signal-500" />
-      <rect x="9" y="20" width="19" height="7" fill="currentColor" />
+      {rows.map((dots, row) =>
+        Array.from({ length: dots }, (_, column) => (
+          <circle
+            key={`${row}-${column}`}
+            cx={3.5 + column * 7}
+            cy={5 + row * 9}
+            r="2.6"
+            {...(column === 0
+              ? { className: "fill-signal-500" }
+              : { fill: "currentColor" })}
+          />
+        )),
+      )}
     </svg>
   );
 }
@@ -29,9 +42,12 @@ export function SiteHeader() {
         <BrandMark className="size-7" />
       </a>
       <nav aria-label="Secciones">
-        <ul className="flex items-center gap-x-5 text-sm font-medium sm:gap-x-8">
+        <ul className="flex items-center gap-x-5 text-sm font-medium whitespace-nowrap sm:gap-x-6 lg:gap-x-8">
           {sections.map((section) => (
-            <li key={section.href}>
+            <li
+              key={section.href}
+              className={section.wide ? "hidden sm:block" : undefined}
+            >
               <a
                 href={section.href}
                 className="inline-block py-2 text-fog underline decoration-signal-500 decoration-transparent transition-colors duration-150 hover:text-ice hover:decoration-current"

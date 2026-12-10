@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import alstocke from "@/assets/projects/alstocke.webp";
 import controlTransito from "@/assets/projects/control-transito.webp";
 import farmaciaMorillo from "@/assets/projects/farmacia-morillo.webp";
 import institutoCea from "@/assets/projects/instituto-cea.webp";
@@ -22,9 +23,13 @@ export type Project = {
   highlights?: { title: string; text: string }[];
   stack: TechId[];
   links: ProjectLink[];
+  // Aclaracion que acompana o reemplaza a los enlaces (repositorio privado).
+  note?: string;
   image?: StaticImageData;
   imageAlt?: string;
   demo?: string;
+  // Rotulo del boton del video. Por defecto es "Ver demo".
+  demoLabel?: string;
 };
 
 export const ada: Project = {
@@ -59,6 +64,50 @@ export const ada: Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "alstocke",
+    name: "Alstocke",
+    year: 2026,
+    kind: "SaaS de gestión para comercios",
+    summary: [
+      "Una plataforma para que un comercio lleve en un solo lugar sus productos, categorías, stock, compras, proveedores, ventas y clientes. Todo está conectado: una venta descuenta el stock, una compra recibida lo suma, y el panel muestra las ventas del día y del mes, los últimos siete días y los productos con stock bajo.",
+      "El frontend es React con TypeScript y el backend es una API en Django REST Framework con JWT, sobre PostgreSQL. Cada tienda usa los colores de su marca y elige un plan con sus límites; la integración con Stripe (checkout y webhooks) ya está en el backend.",
+      "Todavía no se lanzó, por eso el repositorio es privado. El video es una preview del producto, con datos de ejemplo.",
+    ],
+    highlights: [
+      {
+        title: "Multi-tenant",
+        text: "Cada tienda ve solo sus datos, y con el plan Empresa una cuenta maneja varias sucursales.",
+      },
+      {
+        title: "Roles",
+        text: "Cada rol define qué pantallas ve una persona y si puede crear, editar o eliminar en cada una.",
+      },
+      {
+        title: "Pruebas",
+        text: "Pruebas automatizadas con pytest en el backend y con Vitest en el frontend. GitHub Actions compila y chequea cada cambio.",
+      },
+    ],
+    stack: [
+      "python",
+      "django",
+      "postgresql",
+      "react",
+      "typescript",
+      "vite",
+      "tailwind",
+      "stripe",
+      "docker",
+      "githubactions",
+    ],
+    links: [],
+    note: "Repositorio privado: el producto todavía no se lanzó.",
+    image: alstocke,
+    imageAlt:
+      'Carátula de la presentación de Alstocke: el logo, el lema "Todo tu negocio, en un solo lugar" y la mascota del producto, una pila de cajas.',
+    demo: "/media/demos/alstocke.mp4",
+    demoLabel: "Ver preview",
+  },
   {
     slug: "gym-coach",
     name: "Gym Coach",
@@ -144,7 +193,7 @@ export const projects: Project[] = [
     kind: "Control de stock",
     summary: [
       "Aplicación de control de stock para la farmacia del hospital de Morillo. Lleva el registro exacto de los insumos y automatiza el cálculo mensual de lo que hace falta según el criterio profesional.",
-      "Corre en un servidor local con Apache y MySQL. La hice en julio de 2020, como uno de mis primeros trabajos freelance.",
+      "Corre en un servidor local con Apache y MySQL. La hice en julio de 2020, durante un contrato temporal.",
     ],
     stack: ["php", "mysql", "apache", "javascript", "html", "css", "bootstrap"],
     links: [
@@ -164,7 +213,7 @@ export const projects: Project[] = [
     year: 2020,
     kind: "Registro de ingresos y egresos",
     summary: [
-      "Hecho como colaboración al comienzo de la pandemia de COVID-19 para Coronel Juan Solá: registra el ingreso y el egreso de personas con sus vehículos en el control de tránsito municipal.",
+      "Hecho al comienzo de la pandemia de COVID-19 para Coronel Juan Solá: registra el ingreso y el egreso de personas con sus vehículos en el control de tránsito municipal.",
     ],
     stack: ["php", "mysql", "javascript", "html", "css", "bootstrap"],
     links: [
@@ -184,7 +233,7 @@ export const projects: Project[] = [
     year: 2019,
     kind: "Gestión de alumnos y aranceles",
     summary: [
-      "Aplicación local para gestionar profesores, cursos, alumnos y aranceles. Fue mi proyecto final de la carrera de Técnico Analista en Sistemas, a fines de 2019, y el primero que desarrollé completo.",
+      "Aplicación local para gestionar profesores, cursos, alumnos y aranceles. Fue mi proyecto final de la carrera de Analista en Sistemas, a fines de 2019, y el primero que desarrollé completo.",
       "Lo empecé con dos compañeros y lo terminé solo, recortando el alcance para llegar a la entrega.",
     ],
     stack: ["php", "mysql", "javascript", "html", "css", "bootstrap"],

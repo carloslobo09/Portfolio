@@ -8,9 +8,15 @@ type DemoPlayerProps = {
   image: StaticImageData;
   alt: string;
   video?: string;
+  label?: string;
 };
 
-export function DemoPlayer({ image, alt, video }: DemoPlayerProps) {
+export function DemoPlayer({
+  image,
+  alt,
+  video,
+  label = "Ver demo",
+}: DemoPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const frame =
     "relative overflow-hidden rounded-sm bg-navy-950 ring-1 ring-navy-600/70";
@@ -61,7 +67,7 @@ export function DemoPlayer({ image, alt, video }: DemoPlayerProps) {
       />
       <span className="absolute bottom-4 left-4 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-navy-950 pr-5 pl-4 text-sm font-semibold text-ice transition-[background-color,color,scale] duration-200 ease-out-quint group-hover:bg-signal-500 group-hover:text-navy-950 group-active:scale-[0.97]">
         <LuPlay aria-hidden className="size-4 fill-current" />
-        Ver demo
+        {label}
       </span>
     </button>
   );

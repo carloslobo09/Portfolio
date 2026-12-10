@@ -315,7 +315,7 @@ export function AdaPipeline() {
               {decided ? (
                 <div key={sample.id} className="origin-left animate-stamp">
                   <p
-                    className={`text-[min(2.25rem,11.5cqw)] leading-none font-black tracking-tight uppercase font-stretch-expanded ${
+                    className={`font-display text-[min(1.875rem,10cqw)] leading-none font-black uppercase ${
                       approved ? "text-ok" : "text-no"
                     }`}
                   >

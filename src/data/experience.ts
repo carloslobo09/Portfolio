@@ -1,57 +1,72 @@
-export type Milestone = {
+/*
+ * period es el rango corto que se muestra en grande; dates es el rango con
+ * meses. Si solo se conoce el ano, dates se omite.
+ */
+export type Entry = {
   period: string;
+  dates?: string;
   title: string;
-  place: string;
-  kind: "Trabajo" | "Formación" | "Proyecto final";
-  detail: string;
+  // En Experiencia no se nombra al empleador: place solo se usa en Educacion.
+  place?: string;
+  notes?: string[];
+  detail?: string;
 };
 
-export const milestones: Milestone[] = [
+export const jobs: Entry[] = [
   {
-    period: "2026",
-    title: "Licenciatura en Informática",
-    place: "Universidad Siglo 21",
-    kind: "Formación",
+    period: "2025-hoy",
+    dates: "abr. 2025 a hoy",
+    title: "AI Technical Product Owner y Software Developer",
+    notes: ["Jornada completa", "Remoto"],
     detail:
-      "Trabajo final de graduación: ADA, una plataforma de auditoría documental con IA generativa.",
+      "Me hice cargo del producto tras la transición a la nueva estructura. Llevo el roadmap y lo priorizo junto al negocio y los clientes. Lidero y capacito al equipo técnico que cuida la calidad y la escala del sistema. Con ellos exploro usos nuevos de la IA y los llevo al producto.",
   },
   {
-    period: "2021",
-    title: "Cursos de JavaScript y React",
-    place: "CoderHouse",
-    kind: "Formación",
-    detail: "Proyectos finales: Supermercado Ōkami y Jothti Design.",
+    period: "2023-2025",
+    dates: "dic. 2023 a abr. 2025",
+    title: "AI Software Developer",
+    notes: ["Jornada completa", "Remoto"],
+    detail:
+      "Como parte de un equipo especializado en la integración de soluciones de inteligencia artificial, participé en el desarrollo de un sistema para el análisis automatizado de documentos. Mi rol abarcó frontend y backend, con foco en las integraciones con modelos de IA para extraer y validar información.",
   },
   {
-    period: "2020-2021",
-    title: "Secretario administrativo informático",
-    place: "Legislatura de la Provincia de Salta",
-    kind: "Trabajo",
+    period: "2023-2025",
+    dates: "nov. 2023 a ene. 2025",
+    title: "Desarrollador backend",
+    notes: ["Jornada completa", "Remoto"],
     detail:
-      "A cargo de los equipos informáticos de la oficina: digitalización de documentos físicos, capacitación del personal, redacción de notas y proyectos, mantenimiento de computadoras y control de padrones.",
+      "Participé en el desarrollo y el mantenimiento de una aplicación móvil institucional para gestionar formularios personalizados, lanzada como nuevo producto de la empresa. Colaboré en la evolución de sus funciones, la optimización de la base de datos y la integración con servicios internos.",
+  },
+  {
+    period: "2022-2023",
+    dates: "abr. 2022 a dic. 2023",
+    title: "Full Stack Developer",
+    notes: ["Jornada completa"],
+    detail:
+      "Empecé en el mantenimiento y la mejora de la plataforma interna de documentación, con integraciones internas y resolución de incidencias técnicas. Con el tiempo asumí más responsabilidad: lideré iniciativas técnicas, coordiné tareas de soporte y trabajé con distintos equipos para asegurar la calidad y la estabilidad del sistema.",
+  },
+  {
+    period: "2021-2022",
+    dates: "nov. 2021 a abr. 2022",
+    title: "Full Stack Developer",
+    notes: ["Jornada completa"],
+    detail:
+      "Desarrollé módulos CRUD y optimicé consultas en MySQL. Trabajé sobre Ubuntu Linux para despliegues y automatizaciones con bash. También participé en un proyecto de I+D: el prototipo de un sistema de validación con Raspberry Pi y lector NFC/RFID, integrando su SDK para leer y escribir tarjetas y registrar eventos.",
   },
   {
     period: "2020",
-    title: "Desarrollador freelance",
-    place: "Farmacia del Hospital de Morillo",
-    kind: "Trabajo",
+    dates: "mar. a oct. 2020",
+    title: "Desarrollador web",
+    notes: ["Contrato temporal", "Rivadavia Banda Norte, Salta"],
     detail:
-      "Aplicación web para el control de insumos farmacéuticos, con cálculo automático de las necesidades mensuales.",
+      "Dos sistemas en ocho meses: el control de ingreso y egreso municipal como prevención durante la pandemia, y la gestión de la farmacia del hospital.",
   },
   {
-    period: "2020",
-    title: "Diseñador gráfico",
-    place: "El Oasis de Gaona y Jothti Design",
-    kind: "Trabajo",
+    period: "2019",
+    dates: "jul. a dic. 2019",
+    title: "Desarrollador web",
+    notes: ["Prácticas", "Rosario de Lerma, Salta"],
     detail:
-      "Manejo de redes y diseño de banners con CorelDRAW para El Oasis de Gaona, y el logo de Jothti Design.",
-  },
-  {
-    period: "2018-2019",
-    title: "Desarrollador",
-    place: "Instituto C.E.A.",
-    kind: "Proyecto final",
-    detail:
-      "Aplicación web para gestionar alumnos, cursos y aranceles, desarrollada para el instituto como proyecto final de la carrera de Técnico Analista en Sistemas.",
+      "Sistema de control de estudiantes, desarrollado como proyecto final de carrera.",
   },
 ];

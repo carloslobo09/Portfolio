@@ -1,27 +1,35 @@
 import type { IconType } from "react-icons";
+import { FaAws } from "react-icons/fa6";
 import { LuBrainCircuit, LuDatabase, LuLanguages } from "react-icons/lu";
 import {
   SiApache,
   SiBootstrap,
   SiCss,
+  SiDjango,
   SiDocker,
   SiFastapi,
   SiFirebase,
+  SiGithubactions,
   SiGooglegemini,
   SiHtml5,
+  SiMoonshotai,
   SiJavascript,
   SiNextdotjs,
   SiNpm,
   SiPhp,
+  SiPostgresql,
   SiPwa,
   SiPython,
+  SiQwen,
   SiReact,
+  SiStripe,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
   SiVite,
 } from "react-icons/si";
-import { TbBrandMysql } from "react-icons/tb";
+import { TbBrandMysql, TbBrandOpenai } from "react-icons/tb";
+import { VscAzure } from "react-icons/vsc";
 
 import { tech, type TechId } from "@/data/tech";
 
@@ -40,13 +48,22 @@ const icons: Record<TechId, IconType> = {
   pwa: SiPwa,
   npm: SiNpm,
   fastapi: SiFastapi,
+  django: SiDjango,
   sqlalchemy: LuDatabase,
   mysql: TbBrandMysql,
+  postgresql: SiPostgresql,
   apache: SiApache,
   supabase: SiSupabase,
   firestore: SiFirebase,
   docker: SiDocker,
+  githubactions: SiGithubactions,
+  aws: FaAws,
+  azure: VscAzure,
+  stripe: SiStripe,
   gemini: SiGooglegemini,
+  gpt: TbBrandOpenai,
+  qwen: SiQwen,
+  kimi: SiMoonshotai,
   llama: LuBrainCircuit,
   english: LuLanguages,
 };

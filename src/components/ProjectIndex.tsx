@@ -55,17 +55,25 @@ export function ProjectIndex({ entries }: { entries: IndexEntry[] }) {
       onPointerMove={handleMove}
       onPointerLeave={() => setActive(null)}
     >
-      <ul className="grid h-full auto-rows-fr border-b border-navy-600/70">
+      {/*
+        En celular las filas son iguales. Desde lg el indice comparte el alto
+        con el nombre: cada fila mide lo que ocupa su texto y el espacio que
+        sobra se reparte, asi una fila de dos lineas no estira a las demas.
+      */}
+      <ul className="grid h-full auto-rows-fr border-b border-navy-600/70 lg:flex lg:flex-col">
         {entries.map((entry, index) => (
-          <li key={entry.slug} className="border-t border-navy-600/70">
+          <li
+            key={entry.slug}
+            className="border-t border-navy-600/70 lg:flex lg:flex-1"
+          >
             <a
               href={`#${entry.slug}`}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setActive(index);
               }}
-              className="group grid h-full grid-cols-[3.25rem_1fr_auto] content-center items-baseline gap-x-4 py-2"
+              className="group grid h-full grid-cols-[4.75rem_1fr_auto] content-center items-center gap-x-4 py-2 lg:h-auto lg:flex-1"
             >
-              <span className="text-sm text-haze tabular-nums transition-colors duration-150 group-hover:text-signal-300">
+              <span className="font-dot text-[1.75rem] leading-none font-black text-signal-400 transition-colors duration-150 group-hover:text-ice">
                 {entry.year}
               </span>{" "}
               <span className="min-w-0 transition-transform duration-200 ease-out-quint group-hover:translate-x-1.5">
@@ -76,7 +84,7 @@ export function ProjectIndex({ entries }: { entries: IndexEntry[] }) {
               </span>
               <LuArrowDownRight
                 aria-hidden
-                className="size-5 self-center text-haze transition-[color,translate] duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-signal-300"
+                className="size-5 text-haze transition-[color,translate] duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-signal-300"
               />
             </a>
           </li>
@@ -109,11 +117,11 @@ export function ProjectIndex({ entries }: { entries: IndexEntry[] }) {
                 />
               ) : (
                 <div className="flex size-full flex-col justify-between bg-signal-500 p-6 text-navy-950">
-                  <span className="text-sm font-semibold tabular-nums">
+                  <span className="font-dot text-3xl leading-none font-black">
                     {entry.year}
                   </span>
                   <span>
-                    <span className="block text-5xl leading-none font-black tracking-tight uppercase font-stretch-expanded">
+                    <span className="block font-display text-4xl leading-none font-black uppercase">
                       {entry.name}
                     </span>
                     <span className="mt-2 block font-medium">{entry.kind}</span>

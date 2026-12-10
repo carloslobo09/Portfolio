@@ -4,7 +4,7 @@ import { BrandMark } from "./SiteHeader";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy-950">
+    <footer className="border-t border-navy-700/70">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8 text-sm text-fog">
         <p className="flex items-center gap-3">
           <BrandMark className="size-5 shrink-0 text-ice" />
