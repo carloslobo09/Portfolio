@@ -8,6 +8,7 @@ Sitio personal de Carlos Ignacio Lobo.
 - React 19 y TypeScript
 - Tailwind CSS 4
 - react-icons y Motion
+- three.js para el fondo de particulas
 - ESLint y Prettier
 - Playwright, para revisar el sitio en anchos de escritorio y de celular
 
@@ -34,11 +35,19 @@ src/
 ├── app/           layout, pagina, icono y estilos globales
 ├── assets/        capturas de los proyectos, importadas desde el codigo
 ├── components/    componentes de UI
-├── data/          contenido tipado: perfil, proyectos, trayectoria y stack
+├── data/          contenido tipado: perfil, proyectos, experiencia, educacion y stack
 └── lib/           utilidades
 public/media/      videos de demo de los proyectos
 ```
 
 ## Contenido
 
-Los textos, los proyectos y los datos de contacto se editan en `src/data/`. La tipografia es Archivo (variable, con eje de ancho) y los colores estan definidos en `src/app/globals.css`.
+Los textos, los proyectos y los datos de contacto se editan en `src/data/`. Las tipografias son Space Mono (nombre), Unbounded (titulos de proyecto y lema), Doto (titulos de seccion y anos) y Host Grotesk (texto), y los colores estan definidos en `src/app/globals.css`.
+
+## Nombre
+
+El nombre del inicio (`src/components/HeroName.tsx`) entra decodificandose letra por letra. Antes del apellido, un lobo dibujado con caracteres (`src/components/name/wolf.ts`) aulla en su lugar y recien despues aparece el apellido. Sin JavaScript o con movimiento reducido el nombre se lee completo, sin entrada.
+
+## Particulas
+
+El fondo es un solo sistema de particulas en WebGL (`src/components/particles/`). Arma un atomo en la seccion Stack y un infinito en el cierre, y responde al cursor y a los clics. Se carga despues del contenido. Sin WebGL, sin JavaScript o con movimiento reducido el sitio muestra las figuras en SVG y una grilla de puntos en CSS.
