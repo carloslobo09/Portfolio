@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Doto, Host_Grotesk, Space_Mono, Unbounded } from "next/font/google";
 
 import { ParticleField } from "@/components/particles/ParticleField";
+import { asset } from "@/lib/asset";
 
 import "./globals.css";
 
@@ -34,14 +35,34 @@ const spaceMono = Space_Mono({
 const description =
   "Portfolio de Carlos Ignacio Lobo, desarrollador de software en Salta, Argentina. Integra inteligencia artificial en sistemas en producción con Python, FastAPI, React y modelos de lenguaje.";
 
+const title = "Carlos Ignacio Lobo | Desarrollador de software";
+
+// Origen publico del sitio. Lo entrega el workflow de deploy; en local las
+// etiquetas para compartir apuntan al servidor de desarrollo. La ruta base va
+// aparte porque Next ya la antepone a la imagen para compartir.
+const siteOrigin =
+  process.env.NEXT_PUBLIC_SITE_ORIGIN || "http://localhost:3000";
+const home = asset("/");
+
 export const metadata: Metadata = {
-  title: "Carlos Ignacio Lobo | Desarrollador de software",
+  metadataBase: new URL(siteOrigin),
+  title,
   description,
+  alternates: {
+    canonical: home,
+  },
   openGraph: {
-    title: "Carlos Ignacio Lobo | Desarrollador de software",
+    title,
     description,
+    url: home,
+    siteName: "Carlos Ignacio Lobo",
     type: "website",
     locale: "es_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 
