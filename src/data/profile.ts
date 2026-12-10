@@ -12,7 +12,7 @@ export type Fact = {
 
 export const profile = {
   name: "Carlos Ignacio Lobo",
-  role: "AI Integration Software Developer y Technical Product Owner",
+  role: "AI Engineer y Technical Product Owner",
   greeting: "Hello World.",
   intro:
     "Soy desarrollador de software en Salta, Argentina. Llevo la inteligencia artificial a sistemas que ya están en producción, como desarrollador y como dueño de producto.",
