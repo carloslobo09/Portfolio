@@ -48,6 +48,8 @@ Los textos, los proyectos y los datos de contacto se editan en `src/data/`. Las 
 
 El sitio se publica en GitHub Pages con GitHub Actions (`.github/workflows/deploy.yml`). Cada push a `prod` corre las revisiones de formato, lint y tipos, genera el export estatico y lo publica. Pages sirve el sitio bajo el nombre del repositorio: esa ruta base la entrega el propio Pages y llega al build en la variable `NEXT_PUBLIC_BASE_PATH`. En local la variable queda vacia.
 
+La vista previa al compartir el enlace sale de `src/app/opengraph-image.png` (1200x630) y de su texto alternativo en `opengraph-image.alt.txt`. Las etiquetas necesitan direcciones completas: el dominio llega al build en `NEXT_PUBLIC_SITE_ORIGIN`, tambien desde Pages.
+
 ## Nombre
 
 El nombre del inicio (`src/components/HeroName.tsx`) entra decodificandose letra por letra. Antes del apellido, un lobo dibujado con caracteres (`src/components/name/wolf.ts`) aulla en su lugar y recien despues aparece el apellido. Sin JavaScript o con movimiento reducido el nombre se lee completo, sin entrada.
