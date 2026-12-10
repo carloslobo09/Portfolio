@@ -19,7 +19,7 @@ export const jobs: Entry[] = [
     title: "AI Technical Product Owner y Software Developer",
     notes: ["Jornada completa", "Remoto"],
     detail:
-      "Me hice cargo del producto tras la transición a la nueva estructura. Llevo el roadmap y lo priorizo junto al negocio y los clientes. Lidero y capacito al equipo técnico que cuida la calidad y la escala del sistema. Con ellos exploro usos nuevos de la IA y los llevo al producto.",
+      "Me hice cargo del producto tras la transición a la nueva estructura. Llevo el roadmap y lo priorizo junto al negocio y los clientes. Lidero y capacito al equipo técnico que cuida la calidad y la escala del sistema. Con ellos exploro usos nuevos de la IA y los llevo al producto. Además implemento cada cliente nuevo de punta a punta: configuración, migración de datos, soporte e incidentes en producción.",
   },
   {
     period: "2023-2025",
