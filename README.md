@@ -44,6 +44,10 @@ public/media/      videos de demo de los proyectos
 
 Los textos, los proyectos y los datos de contacto se editan en `src/data/`. Las tipografias son Space Mono (nombre), Unbounded (titulos de proyecto y lema), Doto (titulos de seccion y anos) y Host Grotesk (texto), y los colores estan definidos en `src/app/globals.css`.
 
+## Deploy
+
+El sitio se publica en GitHub Pages con GitHub Actions (`.github/workflows/deploy.yml`). Cada push a `prod` corre las revisiones de formato, lint y tipos, genera el export estatico y lo publica. Pages sirve el sitio bajo el nombre del repositorio: esa ruta base la entrega el propio Pages y llega al build en la variable `NEXT_PUBLIC_BASE_PATH`. En local la variable queda vacia.
+
 ## Nombre
 
 El nombre del inicio (`src/components/HeroName.tsx`) entra decodificandose letra por letra. Antes del apellido, un lobo dibujado con caracteres (`src/components/name/wolf.ts`) aulla en su lugar y recien despues aparece el apellido. Sin JavaScript o con movimiento reducido el nombre se lee completo, sin entrada.
