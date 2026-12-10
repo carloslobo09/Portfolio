@@ -9,6 +9,7 @@ Sitio personal de Carlos Ignacio Lobo.
 - Tailwind CSS 4
 - react-icons y Motion
 - ESLint y Prettier
+- Playwright, para revisar el sitio en anchos de escritorio y de celular
 
 ## Requisitos
 
@@ -30,7 +31,14 @@ npm run format
 
 ```
 src/
-├── app/           layout, pagina y estilos globales
-└── components/    componentes de UI
-public/            imagenes y archivos estaticos
+├── app/           layout, pagina, icono y estilos globales
+├── assets/        capturas de los proyectos, importadas desde el codigo
+├── components/    componentes de UI
+├── data/          contenido tipado: perfil, proyectos, trayectoria y stack
+└── lib/           utilidades
+public/media/      videos de demo de los proyectos
 ```
+
+## Contenido
+
+Los textos, los proyectos y los datos de contacto se editan en `src/data/`. La tipografia es Archivo (variable, con eje de ancho) y los colores estan definidos en `src/app/globals.css`.
