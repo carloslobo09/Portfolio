@@ -1,1 +1,162 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme {
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-navy-950: #00040d;
+  --color-navy-900: #08132b;
+  --color-navy-800: #0f1d3a;
+  --color-navy-700: #1b2f55;
+  --color-navy-600: #254682;
+  --color-navy-500: #3a5a9e;
+  --color-royal: #091f49;
+  --color-signal-600: #2c63e6;
+  --color-signal-500: #3f7cff;
+  --color-signal-400: #6d9cff;
+  --color-signal-300: #9bbcff;
+  --color-ice: #eef3ff;
+  --color-fog: #b3c1e3;
+  --color-haze: #8598c6;
+  --color-ok: #6fe3b4;
+  --color-no: #ff8a7a;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-stamp: stamp 280ms var(--ease-out-quint) both;
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: var(--spacing-gutter);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-navy-800);
+    scrollbar-color: var(--color-navy-600) var(--color-navy-950);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    color: var(--color-ice);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-500);
+    color: var(--color-navy-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-300);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.22em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .on-signal ::selection {
+    background-color: var(--color-navy-950);
+    color: var(--color-ice);
+  }
+
+  .on-signal :focus-visible {
+    outline-color: var(--color-navy-950);
+  }
+}
+
+@layer components {
+  /*
+   * Bloque de texto justificado. Cada linea usa un ancho distinto del eje
+   * wdth de Archivo para que todas midan lo mismo con la misma altura de
+   * letra. --lockup-em es el ancho del bloque en em y --line-inset corrige
+   * el margen propio de la primera letra de cada linea.
+   */
+  .lockup {
+    container-type: inline-size;
+    overflow-x: clip;
+  }
+
+  .lockup-lines {
+    display: block;
+    font-size: calc(100cqw / var(--lockup-em));
+    font-weight: 900;
+    line-height: 0.76;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .lockup-line {
+    display: block;
+    margin-left: calc(var(--line-inset, 0) * -1em);
+    letter-spacing: calc(-0.02em + var(--line-track, 0) * 1em);
+    white-space: nowrap;
+    font-stretch: var(--line-width);
+  }
+
+  .lockup-initials .lockup-line::first-letter {
+    color: var(--color-signal-500);
+  }
+
+  .lockup-animated .lockup-line {
+    animation: lockup-settle 1100ms var(--ease-out-expo) both;
+    animation-delay: var(--line-delay, 0ms);
+  }
+
+  @keyframes lockup-settle {
+    from {
+      font-stretch: 62%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lockup-animated .lockup-line {
+      animation: none;
+    }
+  }
+}
